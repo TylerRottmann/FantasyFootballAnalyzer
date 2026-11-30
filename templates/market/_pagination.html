@@ -1,0 +1,16 @@
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="market-pagination" aria-label="Market pages">
+    <span>Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }}</span>
+    <div class="market-page-numbers" aria-label="Choose a page">
+        {% for number in page_range %}
+            {% if number == page_obj.paginator.ELLIPSIS %}
+                <span class="market-page-ellipsis" aria-hidden="true">{{ number }}</span>
+            {% elif number == page_obj.number %}
+                <span class="market-page-number is-current" aria-current="page" aria-label="Page {{ number }}">{{ number }}</span>
+            {% else %}
+                <a class="market-page-number" href="?{% if page_query %}{{ page_query }}&amp;{% endif %}page={{ number }}" aria-label="Go to page {{ number }}">{{ number }}</a>
+            {% endif %}
+        {% endfor %}
+    </div>
+</nav>
+{% endif %}
